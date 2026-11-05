@@ -1,13 +1,6 @@
 <?php
-
-/*
- * Copyright (c) 2005-2024 Jonny Spitzner
- *
- * @license LGPL-3.0+
-*/
-
 use Contao\DC_Table;
-use Contao\DataContainer;
+//use Contao\DataContainer;
 
 /**
  * Table tl_vegas

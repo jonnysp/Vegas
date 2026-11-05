@@ -1,11 +1,4 @@
 <?php
-
-/*
- * Copyright (c) 2005-2026 Jonny Spitzner
- *
- * @license LGPL-3.0+
-*/
-
 use Contao\DC_Table;
 use Contao\DataContainer;
 use Contao\Backend;
@@ -16,7 +9,7 @@ use Contao\Image\ResizeConfiguration;
 use Contao\CoreBundle\DataContainer\RecordLabel;
 
 /**
- * Table tl_recipes
+ * Table tl_vegas_slides
  */
 $GLOBALS['TL_DCA']['tl_vegas_slides'] = array
 (

@@ -1,12 +1,5 @@
 <?php
-
-/*
- * Copyright (c) 2005-2024 Jonny Spitzner
- *
- * @license LGPL-3.0+
-*/
-
-namespace Vegas\Model;
+namespace Jonnysp\Vegas\Model;
 
 use Contao\Model;
 

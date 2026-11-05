@@ -1,7 +1,7 @@
 {
     "name": "jonnysp/vegas",
     "type": "contao-bundle",
-    "description": "Adds Vegas functionality to Contao 5",
+    "description": "Adds Vegas functionality to Contao",
     "keywords":["slideshow","vegas", "contao"],
     "license": "LGPL-3.0+",
     "authors": [
@@ -21,9 +21,6 @@
         "psr-4": {
             "Jonnysp\\Vegas\\": "src/"
         },
-        "classmap": [
-            "src/Resources/contao/"
-        ],
         "exclude-from-classmap": [
             "src/Resources/contao/config/",
             "src/Resources/contao/dca/",

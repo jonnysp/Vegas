@@ -21,6 +21,44 @@
         <source>The Background SlideShow</source>
         <target>The Background SlideShow</target>
       </trans-unit>
+
+      <!-- Category in backend dropdown -->
+      <trans-unit id="FMD.vegas_2">
+          <source>Vegas 2</source>
+          <target>Vegas 2</target>
+      </trans-unit>
+
+      <!-- Module Name -->
+      <trans-unit id="FMD.vegas_module.0">
+          <source>Vegas Slider</source>
+          <target>Vegas Slider</target>
+      </trans-unit>
+
+      <!-- Module Description -->
+      <trans-unit id="FMD.vegas_module.1">
+          <source>Embeds the Vegas background slider as a frontend module.</source>
+          <target>Embeds the Vegas background slider as a frontend module.</target>
+      </trans-unit>
+
+      <!-- Category in element type dropdown -->
+      <trans-unit id="CTE.vegas_2">
+          <source>Vegas 2</source>
+          <target>Vegas 2</target>
+      </trans-unit>
+
+      <!-- Content Element Name -->
+      <trans-unit id="CTE.vegas_viewer.0">
+          <source>Vegas Viewer</source>
+          <target>Vegas Viewer</target>
+      </trans-unit>
+
+      <!-- Content Element Description -->
+      <trans-unit id="CTE.vegas_viewer.1">
+          <source>Embeds the Vegas background slider as a content element.</source>
+          <target>Embeds the Vegas background slider as a content element.</target>
+      </trans-unit>
+
+
     </body>
   </file>
 </xliff>

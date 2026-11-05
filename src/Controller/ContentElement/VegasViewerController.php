@@ -1,0 +1,109 @@
+<?php
+namespace Jonnysp\Vegas\Controller\ContentElement;
+
+use Contao\ContentModel;
+use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
+use Contao\CoreBundle\Twig\FragmentTemplate;
+use Contao\FilesModel;
+use Contao\System;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Jonnysp\Vegas\Model\VegasModel;
+use Jonnysp\Vegas\Model\VegasSlidesModel;
+
+
+#[AsContentElement(
+    category: 'vegas',
+    template: 'ce_vegas'
+)]
+class VegasViewerController extends AbstractContentElementController
+{
+    protected function getResponse(
+        FragmentTemplate $template, 
+        ContentModel $model, 
+        Request $request
+    ): Response {
+
+        if ($request && System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest($request)) {
+            $template->set('vegasconfig', null);
+            return $template->getResponse();
+        }
+
+        $config = '';
+
+        if (null === ($vegas = VegasModel::findByPK($model->vegas))) {
+            $template->set('vegasconfig', $config);
+            return $template->getResponse();
+        }
+
+        $config .= 'vegas("' . html_entity_decode((string) $vegas->target) . '",';
+        
+        $slides = [];
+        $slides['preload'] = (bool) $vegas->preload;
+        $slides['timer'] = (bool) $vegas->timer;
+        $slides['autoplay'] = (bool) $vegas->autoplay;
+        $slides['delay'] = (int) $vegas->delay;
+        $slides['loop'] = (bool) $vegas->looop;
+        $slides['shuffle'] = (bool) $vegas->shuffle;
+        $slides['transition'] = $vegas->transition;
+        $slides['animation'] = $vegas->animation;
+        $slides['align'] = $vegas->align;
+        $slides['valign'] = $vegas->valign;
+        $slides['cover'] = ($vegas->cover === 'true' || $vegas->cover === 'false') ? (bool) $vegas->cover : $vegas->cover;
+        $slides['transitionDuration'] = is_numeric($vegas->transitionDuration) ? (int) $vegas->transitionDuration : $vegas->transitionDuration;
+        $slides['animationDuration'] = is_numeric($vegas->animationDuration) ? (int) $vegas->animationDuration : $vegas->animationDuration;
+
+        if ($vegas->firstTransition !== '') {
+            $slides['firstTransition'] = is_numeric($vegas->firstTransition) ? (int) $vegas->firstTransition : $vegas->firstTransition;
+        }
+
+        if ($vegas->firstTransitionDuration !== '') {
+            $slides['firstTransitionDuration'] = is_numeric($vegas->firstTransitionDuration) ? (int) $vegas->firstTransitionDuration : $vegas->firstTransitionDuration;
+        }
+
+        if ($vegas->color !== '') {
+            $slides['color'] = '#' . $vegas->color;
+        }
+
+        if ($vegas->overlay !== '') {
+            // Symfony Asset-Pfad oder relativen Pfad nutzen
+            $slides['overlay'] = $request->getBasePath() . '/bundles/jonnyspvegas/vegas/overlays/' . $vegas->overlay . '.png';
+        }
+
+        $images = VegasSlidesModel::findBy(['pid=?', 'published=?'], [$vegas->id, '1'], ['order' => 'sorting ASC']);
+
+        if (null !== $images) {
+            foreach ($images as $value) {
+                $fileModel = FilesModel::findByPk($value->src);
+                $slide = [];
+                $slide['src'] = $fileModel ? $request->getBasePath() . '/' . $fileModel->path : '';
+                $slide['align'] = $value->align;
+                $slide['valign'] = $value->valign;
+
+                if ($value->transition !== '') {
+                    $slide['transition'] = $value->transition;
+                }
+                if ($value->animation !== '') {
+                    $slide['animation'] = $value->animation;
+                }
+                if ($value->transitionDuration !== '') {
+                    $slide['transitionDuration'] = is_numeric($value->transitionDuration) ? (int) $value->transitionDuration : $value->transitionDuration;
+                }
+                if ($value->animationDuration !== '') {
+                    $slide['animationDuration'] = is_numeric($value->animationDuration) ? (int) $value->animationDuration : $value->animationDuration;
+                }
+
+                $slides['slides'][] = $slide;
+            }
+        }
+
+        $config .= json_encode($slides);
+        $config .= ');';
+
+        // Variable ans Template übergeben
+        $template->set('vegasconfig', $config);
+
+        return $template->getResponse();
+    }
+}

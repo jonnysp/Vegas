@@ -1,19 +1,12 @@
 <?php
-
-/*
- * Copyright (c) 2005-2024 Jonny Spitzner
- *
- * @license LGPL-3.0+
-*/
-
 use Contao\System;
 use Contao\Backend;
-use Vegas\Model\VegasModel;
 use Contao\DataContainer;
 use Contao\StringUtil;
 use Contao\Image;
+use Jonnysp\Vegas\Model\VegasModel;
 
-$GLOBALS['TL_DCA']['tl_content']['palettes']['vegas'] = '{type_legend},type;{vegas_legend},vegas;{protected_legend:hide},protected;{expert_legend:hide},cssID,space;{invisible_legend:hide},invisible,start,stop';
+$GLOBALS['TL_DCA']['tl_content']['palettes']['vegas_viewer'] = '{type_legend},type;{vegas_legend},vegas;{protected_legend:hide},protected;{expert_legend:hide},cssID,space;{invisible_legend:hide},invisible,start,stop';
 $GLOBALS['TL_DCA']['tl_content']['fields']['vegas'] = array
 (
 	'label'                   => &$GLOBALS['TL_LANG']['tl_content']['vegas'],
