@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-  <file datatype="plaintext" original="src/Resources/contao/languages/de/tl_content.xlf" source-language="en" target-language="de">
+  <file datatype="plaintext" original="contao/languages/en/tl_content.xlf" source-language="en" target-language="en">
     <body>
       <!-- Fields -->
       <trans-unit id="tl_content.vegas.0">
@@ -9,7 +9,7 @@
       </trans-unit>
       <trans-unit id="tl_content.vegas.1">
         <source>Please select a slideshow from the list.</source>
-        <target>Bitte wählen Sie eine Slideshow aus der Liste!</target>
+        <target>Please select a slideshow from the list!</target>
       </trans-unit>
 
       <!-- Legends -->

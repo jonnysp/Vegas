@@ -4,6 +4,4 @@ services:
         autoconfigure: true
 
     Jonnysp\Vegas\:
-        resource: ../
-        exclude:
-            - ../Resources/*
+        resource: ../src/
