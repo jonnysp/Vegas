@@ -1,4 +1,12 @@
-
+/*!-----------------------------------------------------------------------------
+ * Vegas - Fullscreen Backgrounds and Slideshows.
+ * v3.0.0 - built 2026-02-19
+ * Licensed under the MIT License.
+ * http://vegas.jaysalvat.com/
+ * ----------------------------------------------------------------------------
+ * Copyright (C) 2010-2026 Jay Salvat
+ * http://jaysalvat.com/
+ * --------------------------------------------------------------------------*/
 const defaults = {
   slide: 0,
   delay: 5000,
@@ -46,26 +54,26 @@ const defaults = {
     // }
     // ...
   ]
-}
+};
 
-const videoCache = {}
-let instances = 0
+const videoCache = {};
+let instances = 0;
 
 class Vegas {
   constructor(elmt, options) {
-    this.elmt = elmt
-    this.settings = Object.assign({}, defaults, vegas.defaults, options)
-    this.slide = this.settings.slide
-    this.total = this.settings.slides.length
-    this.noshow = this.total < 2
-    this.paused = !this.settings.autoplay || this.noshow
-    this.ended = false
-    this.timer = null
-    this.overlay = null
-    this.timeout = null
-    this.first = true
+    this.elmt = elmt;
+    this.settings = Object.assign({}, defaults, vegas.defaults, options);
+    this.slide = this.settings.slide;
+    this.total = this.settings.slides.length;
+    this.noshow = this.total < 2;
+    this.paused = !this.settings.autoplay || this.noshow;
+    this.ended = false;
+    this.timer = null;
+    this.overlay = null;
+    this.timeout = null;
+    this.first = true;
 
-    this.instance = instances++
+    this.instance = instances++;
 
     this.transitions = [
       'fade', 'fade2',
@@ -81,131 +89,131 @@ class Vegas {
       'zoomOut', 'zoomOut2',
       'swirlLeft', 'swirlLeft2',
       'swirlRight', 'swirlRight2'
-    ]
+    ];
 
     this.animations = [
       'kenburns',
       'kenburnsLeft', 'kenburnsRight',
       'kenburnsUp', 'kenburnsUpLeft', 'kenburnsUpRight',
       'kenburnsDown', 'kenburnsDownLeft', 'kenburnsDownRight'
-    ]
+    ];
 
     if (!(this.settings.transitionRegister instanceof Array)) {
-      this.settings.transitionRegister = [ this.settings.transitionRegister ]
+      this.settings.transitionRegister = [ this.settings.transitionRegister ];
     }
 
     if (!(this.settings.animationRegister instanceof Array)) {
-      this.settings.animationRegister = [ this.settings.animationRegister ]
+      this.settings.animationRegister = [ this.settings.animationRegister ];
     }
 
-    this.transitions = this.transitions.concat(this.settings.transitionRegister)
-    this.animations = this.animations.concat(this.settings.animationRegister)
+    this.transitions = this.transitions.concat(this.settings.transitionRegister);
+    this.animations = this.animations.concat(this.settings.animationRegister);
 
     this.support = {
       objectFit: 'objectFit' in document.body.style,
       transition: 'transition' in document.body.style || 'WebkitTransition' in document.body.style
-    }
+    };
 
     if (this.settings.shuffle === true) {
-      this.shuffle()
+      this.shuffle();
     }
-    this._init()
+    this._init();
   }
 
   _init() {
-    const isBody = this.elmt.tagName === 'BODY'
-    const timer = this.settings.timer
-    const overlay = this.settings.overlay
+    const isBody = this.elmt.tagName === 'BODY';
+    const timer = this.settings.timer;
+    const overlay = this.settings.overlay;
 
-    this._preload()
+    this._preload();
 
-    let content, contentScroll
+    let content, contentScroll;
 
     // Div with scrollable content
     if (!isBody) {
-      contentScroll = document.createElement('div')
-      contentScroll.className = 'vegas-content-scrollable'
+      contentScroll = document.createElement('div');
+      contentScroll.className = 'vegas-content-scrollable';
 
-      content = document.createElement('div')
-      content.className = 'vegas-content'
+      content = document.createElement('div');
+      content.className = 'vegas-content';
 
-      const cs = getComputedStyle(this.elmt)
-      content.style.overflow = cs.overflow
-      content.style.padding = cs.padding
+      const cs = getComputedStyle(this.elmt);
+      content.style.overflow = cs.overflow;
+      content.style.padding = cs.padding;
 
       // Some browsers don't compute padding shorthand
       if (!cs.padding) {
-        content.style.paddingTop = cs.paddingTop
-        content.style.paddingBottom = cs.paddingBottom
-        content.style.paddingLeft = cs.paddingLeft
-        content.style.paddingRight = cs.paddingRight
+        content.style.paddingTop = cs.paddingTop;
+        content.style.paddingBottom = cs.paddingBottom;
+        content.style.paddingLeft = cs.paddingLeft;
+        content.style.paddingRight = cs.paddingRight;
       }
 
-      this.elmt.style.padding = '0'
+      this.elmt.style.padding = '0';
 
       Array.from(this.elmt.children).forEach((child) => {
-        content.appendChild(child.cloneNode(true))
-      })
-      this.elmt.innerHTML = ''
+        content.appendChild(child.cloneNode(true));
+      });
+      this.elmt.innerHTML = '';
     }
 
     // Timer
     if (timer && this.support.transition) {
-      const timerEl = document.createElement('div')
-      timerEl.className = 'vegas-timer'
-      const timerProgress = document.createElement('div')
-      timerProgress.className = 'vegas-timer-progress'
-      timerEl.appendChild(timerProgress)
-      this.timer = timerEl
-      this.elmt.prepend(timerEl)
+      const timerEl = document.createElement('div');
+      timerEl.className = 'vegas-timer';
+      const timerProgress = document.createElement('div');
+      timerProgress.className = 'vegas-timer-progress';
+      timerEl.appendChild(timerProgress);
+      this.timer = timerEl;
+      this.elmt.prepend(timerEl);
     }
 
     // Overlay
     if (overlay) {
-      const overlayEl = document.createElement('div')
-      overlayEl.className = 'vegas-overlay'
+      const overlayEl = document.createElement('div');
+      overlayEl.className = 'vegas-overlay';
 
       if (typeof overlay === 'string') {
-        overlayEl.style.backgroundImage = `url(${overlay})`
+        overlayEl.style.backgroundImage = `url(${overlay})`;
       }
 
-      this.overlay = overlayEl
-      this.elmt.prepend(overlayEl)
+      this.overlay = overlayEl;
+      this.elmt.prepend(overlayEl);
     }
 
     // Container
-    this.elmt.classList.add('vegas-container')
+    this.elmt.classList.add('vegas-container');
 
     if (!isBody) {
-      contentScroll.append(content)
-      this.elmt.append(contentScroll)
+      contentScroll.append(content);
+      this.elmt.append(contentScroll);
     }
 
     setTimeout(() => {
-      this.trigger('init')
-      this._goto(this.slide)
+      this.trigger('init');
+      this._goto(this.slide);
 
       if (this.settings.autoplay) {
-        this.trigger('play')
+        this.trigger('play');
       }
-    }, 1)
+    }, 1);
   }
 
   _preload() {
     for (let i = 0; i < this.settings.slides.length; i++) {
       if (this.settings.preload || this.settings.preloadImages) {
         if (this.settings.slides[i].src) {
-          const img = new Image()
-          img.src = this.settings.slides[i].src
+          const img = new Image();
+          img.src = this.settings.slides[i].src;
         }
       }
 
       if (this.settings.preload || this.settings.preloadVideos) {
         if (this.settings.slides[i].video) {
           if (this.settings.slides[i].video instanceof Array) {
-            this._video(this.settings.slides[i].video)
+            this._video(this.settings.slides[i].video);
           } else {
-            this._video(this.settings.slides[i].video.src)
+            this._video(this.settings.slides[i].video.src);
           }
         }
       }
@@ -218,19 +226,19 @@ class Vegas {
 
   _slideShow() {
     if (this.total > 1 && !this.ended && !this.paused && !this.noshow) {
-      this.timeout = setTimeout(() => this.next(), this._options('delay'))
+      this.timeout = setTimeout(() => this.next(), this._options('delay'));
     }
   }
 
   _timer(state) {
-    clearTimeout(this.timeout)
+    clearTimeout(this.timeout);
 
     if (!this.timer) {
       return
     }
 
-    this.timer.classList.remove('vegas-timer-running')
-    this.timer.querySelector('div').style.transitionDuration = '0ms'
+    this.timer.classList.remove('vegas-timer-running');
+    this.timer.querySelector('div').style.transitionDuration = '0ms';
 
     if (this.ended || this.paused || this.noshow) {
       return
@@ -238,57 +246,57 @@ class Vegas {
 
     if (state) {
       setTimeout(() => {
-        this.timer.classList.add('vegas-timer-running')
-        this.timer.querySelector('div').style.transitionDuration = `${this._options('delay') - 100}ms`
-      }, 100)
+        this.timer.classList.add('vegas-timer-running');
+        this.timer.querySelector('div').style.transitionDuration = `${this._options('delay') - 100}ms`;
+      }, 100);
     }
   }
 
   _video(srcs) {
-    const cacheKey = this.instance + srcs.toString()
+    const cacheKey = this.instance + srcs.toString();
 
     if (videoCache[cacheKey]) {
       return videoCache[cacheKey]
     }
 
     if (!(srcs instanceof Array)) {
-      srcs = [ srcs ]
+      srcs = [ srcs ];
     }
 
-    const video = document.createElement('video')
-    video.preload = true
-    video.playsInline = true
-    video.controls = false
+    const video = document.createElement('video');
+    video.preload = true;
+    video.playsInline = true;
+    video.controls = false;
 
     srcs.forEach((src) => {
-      const source = document.createElement('source')
-      source.src = src
-      video.appendChild(source)
-    })
+      const source = document.createElement('source');
+      source.src = src;
+      video.appendChild(source);
+    });
 
-    videoCache[cacheKey] = video
+    videoCache[cacheKey] = video;
     return video
   }
 
   _fadeOutSound(video, duration) {
-    const delay = duration / 10
-    const volume = video.volume - 0.09
+    const delay = duration / 10;
+    const volume = video.volume - 0.09;
 
     if (volume > 0) {
-      video.volume = volume
-      setTimeout(() => this._fadeOutSound(video, duration), delay)
+      video.volume = volume;
+      setTimeout(() => this._fadeOutSound(video, duration), delay);
     } else {
-      video.pause()
+      video.pause();
     }
   }
 
   _fadeInSound(video, duration) {
-    const delay = duration / 10
-    const volume = video.volume + 0.09
+    const delay = duration / 10;
+    const volume = video.volume + 0.09;
 
     if (volume < 1) {
-      video.volume = volume
-      setTimeout(() => this._fadeInSound(video, duration), delay)
+      video.volume = volume;
+      setTimeout(() => this._fadeInSound(video, duration), delay);
     }
   }
 
@@ -301,245 +309,245 @@ class Vegas {
 
   _goto(nb) {
     if (typeof this.settings.slides[nb] === 'undefined') {
-      nb = 0
+      nb = 0;
     }
 
-    this.slide = nb
+    this.slide = nb;
 
-    const slides = Array.from(this.elmt.querySelectorAll(':scope > .vegas-slide'))
-    const src = this.settings.slides[nb].src
-    const videoSettings = this.settings.slides[nb].video
-    const delay = this._options('delay')
-    const align = this._options('align')
-    const valign = this._options('valign')
-    const color = this._options('color') || getComputedStyle(this.elmt).backgroundColor
-    const total = slides.length
+    const slides = Array.from(this.elmt.querySelectorAll(':scope > .vegas-slide'));
+    const src = this.settings.slides[nb].src;
+    const videoSettings = this.settings.slides[nb].video;
+    const delay = this._options('delay');
+    const align = this._options('align');
+    const valign = this._options('valign');
+    const color = this._options('color') || getComputedStyle(this.elmt).backgroundColor;
+    const total = slides.length;
 
-    let cover = this._options('cover')
-    let transition = this._options('transition')
-    let transitionDuration = this._options('transitionDuration')
-    let animation = this._options('animation')
-    let animationDuration = this._options('animationDuration')
+    let cover = this._options('cover');
+    let transition = this._options('transition');
+    let transitionDuration = this._options('transitionDuration');
+    let animation = this._options('animation');
+    let animationDuration = this._options('animationDuration');
 
     if (this.settings.firstTransition && this.first) {
-      transition = this.settings.firstTransition || transition
+      transition = this.settings.firstTransition || transition;
     }
 
     if (this.settings.firstTransitionDuration && this.first) {
-      transitionDuration = this.settings.firstTransitionDuration || transitionDuration
+      transitionDuration = this.settings.firstTransitionDuration || transitionDuration;
     }
 
     if (this.first) {
-      this.first = false
+      this.first = false;
     }
 
     if (cover !== 'repeat') {
       if (cover === true) {
-        cover = 'cover'
+        cover = 'cover';
       } else if (cover === false) {
-        cover = 'contain'
+        cover = 'contain';
       }
     }
 
     if (transition === 'random' || transition instanceof Array) {
       transition = transition instanceof Array
         ? this._random(transition)
-        : this._random(this.transitions)
+        : this._random(this.transitions);
     }
 
     if (animation === 'random' || animation instanceof Array) {
       animation = animation instanceof Array
         ? this._random(animation)
-        : this._random(this.animations)
+        : this._random(this.animations);
     }
 
     if (transitionDuration === 'auto' || transitionDuration > delay) {
-      transitionDuration = delay
+      transitionDuration = delay;
     }
 
     if (animationDuration === 'auto') {
-      animationDuration = delay
+      animationDuration = delay;
     }
 
-    const slideEl = document.createElement('div')
-    slideEl.className = 'vegas-slide'
+    const slideEl = document.createElement('div');
+    slideEl.className = 'vegas-slide';
 
     if (this.support.transition && transition) {
-      slideEl.classList.add(`vegas-transition-${transition}`)
+      slideEl.classList.add(`vegas-transition-${transition}`);
     }
 
-    let video, img
+    let video, img;
 
     // Video
     if (videoSettings) {
       video = videoSettings instanceof Array
         ? this._video(videoSettings)
-        : this._video(videoSettings.src)
+        : this._video(videoSettings.src);
 
-      video.loop = 'loop' in videoSettings ? videoSettings.loop : true
-      video.muted = 'muted' in videoSettings ? videoSettings.muted : true
+      video.loop = 'loop' in videoSettings ? videoSettings.loop : true;
+      video.muted = 'muted' in videoSettings ? videoSettings.muted : true;
 
       if (video.muted === false) {
-        video.volume = 0
-        this._fadeInSound(video, transitionDuration)
+        video.volume = 0;
+        this._fadeInSound(video, transitionDuration);
       } else {
-        video.pause()
+        video.pause();
       }
 
-      video.classList.add('vegas-video')
-      video.style.backgroundColor = color
+      video.classList.add('vegas-video');
+      video.style.backgroundColor = color;
 
       if (this.support.objectFit) {
-        video.style.objectPosition = `${align} ${valign}`
-        video.style.objectFit = cover
-        video.style.width = '100%'
-        video.style.height = '100%'
+        video.style.objectPosition = `${align} ${valign}`;
+        video.style.objectFit = cover;
+        video.style.width = '100%';
+        video.style.height = '100%';
       } else if (cover === 'contain') {
-        video.style.width = '100%'
-        video.style.height = '100%'
+        video.style.width = '100%';
+        video.style.height = '100%';
       }
 
-      slideEl.append(video)
+      slideEl.append(video);
 
     // Image
     } else {
-      img = new Image()
+      img = new Image();
 
-      const inner = document.createElement('div')
-      inner.className = 'vegas-slide-inner'
-      inner.style.backgroundImage = `url("${src}")`
-      inner.style.backgroundColor = color
-      inner.style.backgroundPosition = `${align} ${valign}`
+      const inner = document.createElement('div');
+      inner.className = 'vegas-slide-inner';
+      inner.style.backgroundImage = `url("${src}")`;
+      inner.style.backgroundColor = color;
+      inner.style.backgroundPosition = `${align} ${valign}`;
 
       if (cover === 'repeat') {
-        inner.style.backgroundRepeat = 'repeat'
+        inner.style.backgroundRepeat = 'repeat';
       } else {
-        inner.style.backgroundSize = cover
+        inner.style.backgroundSize = cover;
       }
 
       if (this.support.transition && animation) {
-        inner.classList.add(`vegas-animation-${animation}`)
-        inner.style.animationDuration = `${animationDuration}ms`
+        inner.classList.add(`vegas-animation-${animation}`);
+        inner.style.animationDuration = `${animationDuration}ms`;
       }
 
-      slideEl.append(inner)
+      slideEl.append(inner);
     }
 
     if (!this.support.transition) {
-      slideEl.style.display = 'none'
+      slideEl.style.display = 'none';
     }
 
     if (total) {
-      slides[total - 1].insertAdjacentElement('afterend', slideEl)
+      slides[total - 1].insertAdjacentElement('afterend', slideEl);
     } else {
-      this.elmt.prepend(slideEl)
+      this.elmt.prepend(slideEl);
     }
 
     slides.forEach((el) => {
-      el.style.transition = 'all 0ms'
-      el.className = 'vegas-slide'
+      el.style.transition = 'all 0ms';
+      el.className = 'vegas-slide';
 
       if (el.tagName === 'VIDEO') {
-        el.className += ' vegas-video'
+        el.className += ' vegas-video';
       }
 
       if (transition) {
-        el.className += ` vegas-transition-${transition}`
-        el.className += ` vegas-transition-${transition}-in`
+        el.className += ` vegas-transition-${transition}`;
+        el.className += ` vegas-transition-${transition}-in`;
       }
-    })
+    });
 
-    this._timer(false)
+    this._timer(false);
 
     const go = () => {
-      this._timer(true)
+      this._timer(true);
 
       setTimeout(() => {
         if (transition) {
           if (this.support.transition) {
             slides.forEach((el) => {
-              el.style.transition = `all ${transitionDuration}ms`
-              el.classList.add(`vegas-transition-${transition}-out`)
+              el.style.transition = `all ${transitionDuration}ms`;
+              el.classList.add(`vegas-transition-${transition}-out`);
 
-              const vid = el.querySelector('video')
+              const vid = el.querySelector('video');
               if (vid) {
-                vid.volume = 1
-                this._fadeOutSound(vid, transitionDuration)
+                vid.volume = 1;
+                this._fadeOutSound(vid, transitionDuration);
               }
-            })
+            });
 
-            slideEl.style.transition = `all ${transitionDuration}ms`
-            slideEl.classList.add(`vegas-transition-${transition}-in`)
+            slideEl.style.transition = `all ${transitionDuration}ms`;
+            slideEl.classList.add(`vegas-transition-${transition}-in`);
           } else {
             // Fallback fade for browsers without CSS transitions
-            slideEl.style.opacity = '0'
-            slideEl.style.display = ''
+            slideEl.style.opacity = '0';
+            slideEl.style.display = '';
             setTimeout(() => {
-              slideEl.style.transition = `opacity ${transitionDuration}ms`
-              slideEl.style.opacity = '1'
-            }, 10)
+              slideEl.style.transition = `opacity ${transitionDuration}ms`;
+              slideEl.style.opacity = '1';
+            }, 10);
           }
         }
 
         for (let i = 0; i < slides.length - this.settings.slidesToKeep; i++) {
-          slides[i].remove()
+          slides[i].remove();
         }
 
-        this.trigger('walk')
-        this._slideShow()
-      }, 100)
-    }
+        this.trigger('walk');
+        this._slideShow();
+      }, 100);
+    };
 
     if (video) {
       if (video.readyState === 4) {
-        video.currentTime = 0
+        video.currentTime = 0;
       }
 
-      video.play()
-      go()
+      video.play();
+      go();
     } else {
-      img.src = src
+      img.src = src;
 
       if (img.complete) {
-        go()
+        go();
       } else {
-        img.onload = go
+        img.onload = go;
       }
     }
   }
 
   _end() {
-    this.ended = !this.settings.autoplay
-    this._timer(false)
-    this.trigger('end')
+    this.ended = !this.settings.autoplay;
+    this._timer(false);
+    this.trigger('end');
   }
 
   shuffle() {
     for (let i = this.total - 1; i > 0; i--) {
       const rand = Math.floor(Math.random() * (i + 1));
-      [ this.settings.slides[i], this.settings.slides[rand] ] = [ this.settings.slides[rand], this.settings.slides[i] ]
+      [ this.settings.slides[i], this.settings.slides[rand] ] = [ this.settings.slides[rand], this.settings.slides[i] ];
     }
   }
 
   play() {
     if (this.paused) {
-      this.paused = false
-      this.next()
-      this.trigger('play')
+      this.paused = false;
+      this.next();
+      this.trigger('play');
     }
   }
 
   pause() {
-    this._timer(false)
-    this.paused = true
-    this.trigger('pause')
+    this._timer(false);
+    this.paused = true;
+    this.trigger('pause');
   }
 
   toggle() {
     if (this.paused) {
-      this.play()
+      this.play();
     } else {
-      this.pause()
+      this.pause();
     }
   }
 
@@ -562,47 +570,47 @@ class Vegas {
       return
     }
 
-    this.slide = nb
-    this._goto(this.slide)
+    this.slide = nb;
+    this._goto(this.slide);
   }
 
   next() {
-    this.slide++
+    this.slide++;
 
     if (this.slide >= this.total) {
       if (!this.settings.loop) {
-        this._end()
+        this._end();
         return
       }
-      this.slide = 0
+      this.slide = 0;
     }
 
-    this._goto(this.slide)
+    this._goto(this.slide);
   }
 
   previous() {
-    this.slide--
+    this.slide--;
 
     if (this.slide < 0) {
       if (!this.settings.loop) {
-        this.slide++
+        this.slide++;
         return
       }
-      this.slide = this.total - 1
+      this.slide = this.total - 1;
     }
 
-    this._goto(this.slide)
+    this._goto(this.slide);
   }
 
   trigger(fn) {
     const params = fn === 'init'
       ? [ this.settings ]
-      : [ this.slide, this.settings.slides[this.slide] ]
+      : [ this.slide, this.settings.slides[this.slide] ];
 
-    this.elmt.dispatchEvent(new CustomEvent(`vegas${fn}`, { detail: params, bubbles: true }))
+    this.elmt.dispatchEvent(new CustomEvent(`vegas${fn}`, { detail: params, bubbles: true }));
 
     if (typeof this.settings[fn] === 'function') {
-      this.settings[fn].apply(this.elmt, params)
+      this.settings[fn].apply(this.elmt, params);
     }
   }
 
@@ -616,53 +624,53 @@ class Vegas {
     }
 
     // Setter cases
-    const oldSlides = this.settings.slides.slice()
+    const oldSlides = this.settings.slides.slice();
 
     if (typeof key === 'object') {
-      this.settings = Object.assign({}, defaults, vegas.defaults, key)
+      this.settings = Object.assign({}, defaults, vegas.defaults, key);
     } else {
-      this.settings[key] = value
+      this.settings[key] = value;
     }
 
     // In case slides have changed
     if (this.settings.slides !== oldSlides) {
-      this.total = this.settings.slides.length
-      this.noshow = this.total < 2
-      this._preload()
+      this.total = this.settings.slides.length;
+      this.noshow = this.total < 2;
+      this._preload();
     }
 
     return this.settings
   }
 
   destroy() {
-    clearTimeout(this.timeout)
+    clearTimeout(this.timeout);
 
-    this.elmt.classList.remove('vegas-container')
+    this.elmt.classList.remove('vegas-container');
 
-    this.elmt.querySelectorAll(':scope > .vegas-slide').forEach((el) => el.remove())
+    this.elmt.querySelectorAll(':scope > .vegas-slide').forEach((el) => el.remove());
 
     // Restore original content
-    const scrollable = this.elmt.querySelector(':scope > .vegas-content-scrollable')
+    const scrollable = this.elmt.querySelector(':scope > .vegas-content-scrollable');
     if (scrollable) {
       scrollable.querySelectorAll(':scope > .vegas-content > *').forEach((child) => {
-        this.elmt.appendChild(child.cloneNode(true))
-      })
-      scrollable.remove()
+        this.elmt.appendChild(child.cloneNode(true));
+      });
+      scrollable.remove();
     }
 
     if (this.settings.timer && this.timer) {
-      this.timer.remove()
+      this.timer.remove();
     }
     if (this.settings.overlay && this.overlay) {
-      this.overlay.remove()
+      this.overlay.remove();
     }
 
-    this.elmt._vegas = null
+    this.elmt._vegas = null;
   }
 }
 
 function vegas(target, options) {
-  const el = typeof target === 'string' ? document.querySelector(target) : target
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
 
   if (!el) {
     throw new Error('Vegas: element not found')
@@ -671,12 +679,12 @@ function vegas(target, options) {
     return el._vegas
   }
 
-  el._vegas = new Vegas(el, options)
+  el._vegas = new Vegas(el, options);
   return el._vegas
 }
 
-vegas.defaults = {}
+vegas.defaults = {};
 
-vegas.isVideoCompatible = () => true
+vegas.isVideoCompatible = () => true;
 
-export default vegas
+export { vegas as default };
