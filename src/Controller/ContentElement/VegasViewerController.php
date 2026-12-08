@@ -25,6 +25,8 @@ class VegasViewerController extends AbstractContentElementController
         Request $request
     ): Response {
 
+        $GLOBALS['TL_CSS'][] = 'bundles/jonnyspvegas/vegas/vegas.css|static';
+
         if ($request && System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest($request)) {
             $template->set('vegasconfig', null);
             return $template->getResponse();

@@ -27,6 +27,8 @@ class VegasModuleController extends AbstractFrontendModuleController
     ): Response
     {
 
+        $GLOBALS['TL_CSS'][] = 'bundles/jonnyspvegas/vegas/vegas.css|static';
+
         // 1. Backend-Wildcard-Titel setzen (falls im Backend aufgerufen)   
         if ($request && System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest($request)) {
             $objVegas = VegasModel::findByPK($model->vegas);
