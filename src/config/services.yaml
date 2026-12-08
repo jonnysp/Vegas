@@ -1,9 +1,0 @@
-services:
-    _defaults:
-        autowire: true
-        autoconfigure: true
-
-    Jonnysp\Vegas\:
-        resource: ../
-        exclude:
-            - ../Resources/*
