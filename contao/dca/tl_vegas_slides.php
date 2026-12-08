@@ -222,8 +222,12 @@ class tl_vegas_slides extends Backend{
  			   <tr><td><span class="tl_label">'.$GLOBALS['TL_LANG']['tl_vegas_slides']['valign'][0].':</span></td><td>'.$GLOBALS['TL_LANG']['tl_vegas_slides'][$arrRow['valign']][0]. '</td></tr>
 			   </table>';
 
-	
-		return RecordLabel::fromHtml($label);
+
+		if (class_exists(RecordLabel::class)) {
+			return RecordLabel::fromHtml($label);
+		} else {
+			return $label;
+		}
 
 	}
 
