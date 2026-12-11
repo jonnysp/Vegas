@@ -53,11 +53,14 @@ $GLOBALS['TL_DCA']['tl_vegas_slides'] = array
 
 	),
 
-	// Palettes
+	// Palettes                            ,videomute
 	'palettes' => array
 	(	
-		'default'         => '{general_legend},title,published,src,video,videoloop;{display_legend},align,valign;{transition_legend},transition,transitionDuration;{animation_legend},animation,animationDuration;',
+		'default'         => '{general_legend},title,published,src;{display_legend},align,valign;{transition_legend},transition,transitionDuration;{animation_legend},animation,animationDuration;{experimental},video,videoloop',
 	),
+
+
+
 
 	// Fields
 	'fields' => array
@@ -115,6 +118,15 @@ $GLOBALS['TL_DCA']['tl_vegas_slides'] = array
             'eval'                    => array( 'tl_class'=>'w50'),
             'sql'                     => array('type' => 'boolean', 'default' => 1)
         ),
+
+//        'videomute' => array
+//        (
+//            'label'                   => &$GLOBALS['TL_LANG']['tl_vegas_slides']['videomute'],
+//            'inputType'               => 'checkbox',
+//            'isBoolean'               => true,
+//            'eval'                    => array( 'tl_class'=>'w50'),
+//            'sql'                     => array('type' => 'boolean', 'default' => 1)
+//        ),
 
         'transition' => array
         (

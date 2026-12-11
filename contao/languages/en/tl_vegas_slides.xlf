@@ -377,6 +377,11 @@
         <target>Toggle visibility</target>
       </trans-unit>
 
+      <trans-unit id="tl_vegas_slides.experimental">
+        <source>experimentelle Einstellungen</source>
+        <target>experimental settings</target>
+      </trans-unit>
+
       <trans-unit id="tl_vegas_slides.video.0">
         <source>Video</source>
         <target>Video</target>
@@ -395,7 +400,16 @@
         <target>Loop the video.</target>
       </trans-unit>
 
-
+<!--
+      <trans-unit id="tl_vegas_slides.videomute.0">
+        <source>Video Stumm</source>
+        <target>Video mute</target>
+      </trans-unit>
+      <trans-unit id="tl_vegas_slides.videomute.1">
+        <source>Video Ton Stumm schalten.</source>
+        <target>Mute the video.</target>
+      </trans-unit>
+-->
 
     </body>
   </file>

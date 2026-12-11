@@ -100,7 +100,7 @@ class VegasModuleController extends AbstractFrontendModuleController
                             $videoPath
                         ],
                         'loop' => (bool) $value->videoloop,
-                        'mute' => true, // Standardmäßig stummgeschaltet, da Autoplay sonst nicht funktioniert
+                        'muted' => true
                     ];
                 }
 
