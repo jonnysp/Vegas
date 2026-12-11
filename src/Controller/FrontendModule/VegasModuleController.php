@@ -1,15 +1,14 @@
 <?php
 namespace Jonnysp\Vegas\Controller\FrontendModule;
 
+use Contao\ModuleModel;
 use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\FilesModel;
-use Contao\ModuleModel;
 use Contao\System;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-
 use Jonnysp\Vegas\Model\VegasModel;
 use Jonnysp\Vegas\Model\VegasSlidesModel;
 
@@ -91,6 +90,21 @@ class VegasModuleController extends AbstractFrontendModuleController
                 $fileModel = FilesModel::findByPk($value->src);
                 $slide = [];
                 $slide['src'] = $fileModel ? $request->getBasePath() . '/' . $fileModel->path : '';
+
+                $fileVideo = FilesModel::findByPk($value->video);
+                if ($fileVideo) {
+                    $videoPath = $request->getBasePath() . '/' . $fileVideo->path;
+                    
+                    $slide['video'] = [
+                        'src' => [
+                            $videoPath
+                        ],
+                        'loop' => (bool) $value->videoloop,
+                        'mute' => true, // Standardmäßig stummgeschaltet, da Autoplay sonst nicht funktioniert
+                    ];
+                }
+
+
                 $slide['align'] = $value->align;
                 $slide['valign'] = $value->valign;
 
@@ -99,6 +113,12 @@ class VegasModuleController extends AbstractFrontendModuleController
                 }
                 if ($value->animation !== '') {
                     $slide['animation'] = $value->animation;
+                }
+                if ($value->transitionDuration !== '') {
+                    $slide['transitionDuration'] = is_numeric($value->transitionDuration) ? (int) $value->transitionDuration : $value->transitionDuration;
+                }
+                if ($value->animationDuration !== '') {
+                    $slide['animationDuration'] = is_numeric($value->animationDuration) ? (int) $value->animationDuration : $value->animationDuration;
                 }
 
                 $slides['slides'][] = $slide;

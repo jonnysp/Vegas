@@ -4,8 +4,8 @@
     <body>
       <!-- Backend Navigation Module (MOD) -->
       <trans-unit id="MOD.vegas.0">
-        <source>Vegas 2</source>
-        <target>Vegas 2</target>
+        <source>Vegas</source>
+        <target>Vegas</target>
       </trans-unit>
       <trans-unit id="MOD.vegas.1">
         <source>The Background SlideShow</source>
@@ -14,8 +14,8 @@
 
       <!-- Content Element (CTE) Type Definition -->
       <trans-unit id="CTE.vegas.0">
-        <source>Vegas 2</source>
-        <target>Vegas 2</target>
+        <source>Vegas</source>
+        <target>Vegas</target>
       </trans-unit>
       <trans-unit id="CTE.vegas.1">
         <source>The Background SlideShow</source>
@@ -24,8 +24,8 @@
 
       <!-- Frontend Module (FMD) Type Definition -->
       <trans-unit id="FMD.vegas.0">
-        <source>Vegas 2</source>
-        <target>Vegas 2</target>
+        <source>Vegas</source>
+        <target>Vegas</target>
       </trans-unit>
       <trans-unit id="FMD.vegas.1">
         <source>The Background SlideShow</source>

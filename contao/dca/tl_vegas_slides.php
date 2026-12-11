@@ -55,10 +55,9 @@ $GLOBALS['TL_DCA']['tl_vegas_slides'] = array
 
 	// Palettes
 	'palettes' => array
-	(
-		'default'         => '{general_legend},title,published,src;{display_legend},align,valign;{transition_legend},transition,transitionDuration;{animation_legend},animation,animationDuration;',
+	(	
+		'default'         => '{general_legend},title,published,src,video,videoloop;{display_legend},align,valign;{transition_legend},transition,transitionDuration;{animation_legend},animation,animationDuration;',
 	),
-
 
 	// Fields
 	'fields' => array
@@ -82,6 +81,7 @@ $GLOBALS['TL_DCA']['tl_vegas_slides'] = array
 		(
 			'sql'                     => ['type' => 'integer','notnull' => false, 'unsigned' => true,'default' => '0','fixed' => true]
 		),
+
 		'title' => array
 		(
 			'label'    				=> &$GLOBALS['TL_LANG']['tl_vegas_slides']['title'],
@@ -90,13 +90,31 @@ $GLOBALS['TL_DCA']['tl_vegas_slides'] = array
 			'eval'                  => array('mandatory'=>true, 'maxlength'=>128, 'tl_class'=>'w50','allowHtml'=>true,'preserveTags'=>true),
 			'sql'            		=> "varchar(256) NOT NULL default ''"
 		),
+
 		'src' => array
 		(
 			'label'                   => &$GLOBALS['TL_LANG']['tl_vegas_slides']['src'],
 			'inputType'               => 'fileTree',
-			'eval'                    => array('fieldType'=>'radio', 'files'=>true, 'filesOnly'=>true, 'extensions'=>'%contao.image.valid_extensions%'),
+			'eval'                    => array('fieldType'=>'radio', 'files'=>true,'mandatory' => true, 'filesOnly'=>true, 'extensions'=>'%contao.image.valid_extensions%'),
 			'sql'                     => ['type' => 'binary','notnull' => false,'length' => 16,'fixed' => true]
 		),
+
+		'video' => array
+		(
+			'label'                   => &$GLOBALS['TL_LANG']['tl_vegas_slides']['video'],
+			'inputType'               => 'fileTree',
+			'eval'                    => array('fieldType'=>'checkbox', 'files'=>true,'extensions'=>'mp4,webm,ogv'),
+			'sql'                     => ['type' => 'blob','notnull' => false]
+		),
+
+        'videoloop' => array
+        (
+            'label'                   => &$GLOBALS['TL_LANG']['tl_vegas_slides']['videoloop'],
+            'inputType'               => 'checkbox',
+            'isBoolean'               => true,
+            'eval'                    => array( 'tl_class'=>'w50'),
+            'sql'                     => array('type' => 'boolean', 'default' => 1)
+        ),
 
         'transition' => array
         (

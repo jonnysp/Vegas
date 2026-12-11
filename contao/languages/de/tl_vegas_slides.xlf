@@ -376,6 +376,25 @@
         <source>Toggle visibility</source>
         <target>An / Aus</target>
       </trans-unit>
+
+      <trans-unit id="tl_vegas_slides.video.0">
+        <source>Video</source>
+        <target>Video</target>
+      </trans-unit>
+      <trans-unit id="tl_vegas_slides.video.1">
+        <source>Video selection</source>
+        <target>Video auswählen</target>
+      </trans-unit>
+
+      <trans-unit id="tl_vegas_slides.videoloop.0">
+        <source>Video loop</source>
+        <target>Video Schleife</target>
+      </trans-unit>
+      <trans-unit id="tl_vegas_slides.videoloop.1">
+        <source>Loop the video.</source>
+        <target>Video in Schleife abspielen.</target>
+      </trans-unit>
+
     </body>
   </file>
 </xliff>
