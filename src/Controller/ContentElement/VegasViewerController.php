@@ -9,9 +9,9 @@ use Contao\FilesModel;
 use Contao\System;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+
 use Jonnysp\Vegas\Model\VegasModel;
 use Jonnysp\Vegas\Model\VegasSlidesModel;
-
 
 #[AsContentElement(
     category: 'vegas',
@@ -80,7 +80,22 @@ class VegasViewerController extends AbstractContentElementController
             foreach ($images as $value) {
                 $fileModel = FilesModel::findByPk($value->src);
                 $slide = [];
+                
                 $slide['src'] = $fileModel ? $request->getBasePath() . '/' . $fileModel->path : '';
+
+                $fileVideo = FilesModel::findByPk($value->video);
+                if ($fileVideo) {
+                    $videoPath = $request->getBasePath() . '/' . $fileVideo->path;
+                    
+                    $slide['video'] = [
+                        'src' => [
+                            $videoPath
+                        ],
+                        'loop' => (bool) $value->videoloop,
+                        'muted' => true
+                    ];
+                }
+
                 $slide['align'] = $value->align;
                 $slide['valign'] = $value->valign;
 
